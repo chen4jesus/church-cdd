@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "Sermon": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "preacher": {
+          "title": "Preacher",
+          "type": "string"
+        },
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "scripture": {
+          "title": "Scripture",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "audio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio Url"
+        },
+        "video_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Video Url"
+        },
+        "thumbnail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumbnail"
+        }
+      },
+      "required": [
+        "title",
+        "preacher",
+        "date",
+        "scripture",
+        "description"
+      ],
+      "title": "Sermon",
+      "type": "object"
+    },
+    "SermonSeries": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sermons": {
+          "items": {
+            "$ref": "#/$defs/Sermon"
+          },
+          "title": "Sermons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "sermons"
+      ],
+      "title": "SermonSeries",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "series": {
+      "items": {
+        "$ref": "#/$defs/SermonSeries"
+      },
+      "title": "Series",
+      "type": "array"
+    },
+    "latest_sermons": {
+      "items": {
+        "$ref": "#/$defs/Sermon"
+      },
+      "title": "Latest Sermons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "series",
+    "latest_sermons"
+  ],
+  "title": "Sermons",
+  "type": "object"
+}

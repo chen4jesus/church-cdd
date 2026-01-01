@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "Pastor": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "title"
+      ],
+      "title": "Pastor",
+      "type": "object"
+    },
+    "ServiceTime": {
+      "properties": {
+        "day": {
+          "title": "Day",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "day",
+        "time",
+        "type"
+      ],
+      "title": "ServiceTime",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "subtitle": {
+      "title": "Subtitle",
+      "type": "string"
+    },
+    "mission": {
+      "title": "Mission",
+      "type": "string"
+    },
+    "vision": {
+      "title": "Vision",
+      "type": "string"
+    },
+    "founded_year": {
+      "title": "Founded Year",
+      "type": "string"
+    },
+    "pastor": {
+      "$ref": "#/$defs/Pastor"
+    },
+    "address": {
+      "title": "Address",
+      "type": "string"
+    },
+    "phone": {
+      "title": "Phone",
+      "type": "string"
+    },
+    "email": {
+      "title": "Email",
+      "type": "string"
+    },
+    "service_times": {
+      "items": {
+        "$ref": "#/$defs/ServiceTime"
+      },
+      "title": "Service Times",
+      "type": "array"
+    },
+    "welcome_message": {
+      "title": "Welcome Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "subtitle",
+    "mission",
+    "vision",
+    "founded_year",
+    "pastor",
+    "address",
+    "phone",
+    "email",
+    "service_times",
+    "welcome_message"
+  ],
+  "title": "ChurchInfo",
+  "type": "object"
+}

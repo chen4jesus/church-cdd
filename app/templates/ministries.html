@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - 恩典教会{% endblock %}
+{% block content %}
+<style>
+.page-header { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); color: var(--white); padding: 80px 20px; text-align: center; }
+.page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+.section { padding: 80px 20px; max-width: 1400px; margin: 0 auto; }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 15px; position: relative; display: inline-block; }
+.section-title h2::after { content: ''; position: absolute; bottom: -10px; left: 0; right: 0; height: 4px; background: var(--gold); }
+.ministries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 60px; }
+.ministry-card { background: var(--white); border-radius: 15px; padding: 40px; box-shadow: 0 10px 30px var(--shadow); transition: all 0.3s ease; position: relative; overflow: hidden; }
+.ministry-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold) 0%, var(--dark-gold) 100%); transform: scaleX(0); transition: transform 0.3s ease; }
+.ministry-card:hover::before { transform: scaleX(1); }
+.ministry-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px var(--shadow-lg); }
+.ministry-card h3 { font-size: 1.8rem; color: var(--primary-blue); margin-bottom: 15px; }
+.ministry-card h3::before { content: '💼'; margin-right: 10px; }
+.ministry-card p { color: var(--text-light); line-height: 1.8; margin-bottom: 20px; }
+.opportunities-box { background: var(--light-gray); padding: 20px; border-radius: 10px; margin-top: 20px; }
+.opportunities-box h4 { color: var(--primary-blue); margin-bottom: 10px; font-size: 1.1rem; }
+.opportunities-box ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.opportunities-box li { background: var(--white); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; color: var(--accent-blue); border: 1px solid var(--light-blue); }
+.schedule-box { background: rgba(212, 175, 55, 0.1); padding: 20px; border-radius: 10px; margin-top: 15px; border-left: 4px solid var(--gold); }
+.schedule-box p { margin: 0; color: var(--text-dark); font-weight: 500; }
+.events-section { background: var(--secondary-blue); color: var(--white); padding: 60px 40px; border-radius: 20px; margin-top: 60px; }
+.events-section h2 { color: var(--gold); text-align: center; font-size: 2.2rem; margin-bottom: 40px; }
+.events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.event-card { background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(212, 175, 55, 0.3); transition: all 0.3s ease; }
+.event-card:hover { background: rgba(255, 255, 255, 0.15); transform: scale(1.05); }
+.event-card h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 15px; }
+.event-card .date { display: inline-block; background: var(--gold); color: var(--primary-blue); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-bottom: 15px; }
+.event-card p { opacity: 0.9; line-height: 1.8; }
+@media (max-width: 768px) { .ministries-grid { grid-template-columns: 1fr; } .events-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-header">
+    <h1>事工与活动</h1>
+    <p>参与服事，荣神益人</p>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        <h2>我们的事工</h2>
+    </div>
+
+    <div class="ministries-grid">
+        {% for ministry in ministries.ministries %}
+        <div class="ministry-card">
+            <h3>{{ ministry.name }}</h3>
+            <p>{{ ministry.description }}</p>
+            <div class="opportunities-box">
+                <h4>服事机会:</h4>
+                <ul>
+                    {% for opp in ministry.opportunities %}
+                    <li>{{ opp }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="schedule-box">
+                <p><strong>时间:</strong> {{ ministry.schedule }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="events-section">
+        <h2>即将到来的活动</h2>
+        <div class="events-grid">
+            {% for event in ministries.events %}
+            <div class="event-card">
+                <span class="date">{{ event.date }}</span>
+                <h3>{{ event.name }}</h3>
+                <p>{{ event.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

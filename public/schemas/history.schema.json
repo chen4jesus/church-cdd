@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "Founder": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "Founder",
+      "type": "object"
+    },
+    "TimelineItem": {
+      "properties": {
+        "year": {
+          "title": "Year",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "icon": {
+          "title": "Icon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "year",
+        "title",
+        "description",
+        "icon"
+      ],
+      "title": "TimelineItem",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/TimelineItem"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "founder": {
+      "$ref": "#/$defs/Founder"
+    },
+    "milestone_text": {
+      "title": "Milestone Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "timeline",
+    "founder",
+    "milestone_text"
+  ],
+  "title": "History",
+  "type": "object"
+}

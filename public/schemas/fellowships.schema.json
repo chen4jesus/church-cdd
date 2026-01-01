@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "FellowshipGroup": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "english_name": {
+          "title": "English Name",
+          "type": "string"
+        },
+        "age_range": {
+          "title": "Age Range",
+          "type": "string"
+        },
+        "meeting_time": {
+          "title": "Meeting Time",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "image": {
+          "title": "Image",
+          "type": "string"
+        },
+        "contact": {
+          "title": "Contact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "english_name",
+        "age_range",
+        "meeting_time",
+        "description",
+        "image",
+        "contact"
+      ],
+      "title": "FellowshipGroup",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/FellowshipGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "intro": {
+      "title": "Intro",
+      "type": "string"
+    }
+  },
+  "required": [
+    "groups",
+    "intro"
+  ],
+  "title": "Fellowships",
+  "type": "object"
+}

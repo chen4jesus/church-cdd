@@ -1,0 +1,20 @@
+{
+    # Global options
+    email {$DOMAIN_EMAIL:admin@example.com}
+}
+
+{$DOMAIN_NAME:localhost} {
+    # Reverse proxy to the backend service
+    reverse_proxy backend:8000
+
+    # Compress responses
+    encode zstd gzip
+
+    log {
+        output file /data/access.log {
+            roll_size 50MB
+            roll_keep 10
+            roll_keep_for 720h
+        }
+    }
+}

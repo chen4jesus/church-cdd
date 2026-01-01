@@ -1,0 +1,32 @@
+{
+  "name": "恩典教会",
+  "subtitle": "Grace Church",
+  "mission": "传扬福音，造就信徒，服务社区",
+  "vision": "成为这座城市的光与盐",
+  "founded_year": "2005",
+  "pastor": {
+    "name": "王牧师",
+    "title": "主任牧师"
+  },
+  "address": "中山路123号",
+  "phone": "+86 21-1234-5678",
+  "email": "info@gracechurch.example.com",
+  "service_times": [
+    {
+      "day": "周日",
+      "time": "上午 10:00",
+      "type": "主日崇拜"
+    },
+    {
+      "day": "周三",
+      "time": "晚上 7:30",
+      "type": "祷告会"
+    },
+    {
+      "day": "周五",
+      "time": "晚上 7:30",
+      "type": "查经聚会"
+    }
+  ],
+  "welcome_message": "欢迎来到恩典教会！无论您正在寻找信仰的归属，还是希望更深入地认识神，我们都欢迎您的到来。在这里，您将找到温暖的家庭氛围、深入的圣经教导和真诚的团契生活。"
+}

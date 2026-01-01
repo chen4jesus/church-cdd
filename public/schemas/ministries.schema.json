@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "Event": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "date",
+        "description"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Ministry": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "opportunities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Opportunities",
+          "type": "array"
+        },
+        "schedule": {
+          "title": "Schedule",
+          "type": "string"
+        },
+        "contact": {
+          "title": "Contact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "opportunities",
+        "schedule",
+        "contact"
+      ],
+      "title": "Ministry",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "ministries": {
+      "items": {
+        "$ref": "#/$defs/Ministry"
+      },
+      "title": "Ministries",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "title": "Events",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ministries",
+    "events"
+  ],
+  "title": "Ministries",
+  "type": "object"
+}

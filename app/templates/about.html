@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - 恩典教会{% endblock %}
+{% block content %}
+<style>
+.section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+.page-header { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); color: var(--white); padding: 80px 20px; text-align: center; margin-bottom: 60px; }
+.page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+.content-card { background: var(--white); padding: 50px; border-radius: 15px; box-shadow: 0 10px 30px var(--shadow); margin-bottom: 40px; }
+.content-card h2 { color: var(--gold); font-size: 2rem; margin-bottom: 25px; border-bottom: 3px solid var(--gold); padding-bottom: 10px; }
+.content-card p { font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 20px; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+.info-item { background: var(--light-gray); padding: 30px; border-radius: 10px; border-left: 4px solid var(--gold); }
+.info-item h3 { color: var(--primary-blue); font-size: 1.3rem; margin-bottom: 15px; }
+.info-item p { color: var(--text-light); line-height: 1.6; }
+.pastor-card { display: flex; align-items: center; gap: 30px; background: var(--light-gray); padding: 40px; border-radius: 15px; margin-top: 40px; }
+.pastor-card .avatar { width: 150px; height: 150px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4rem; flex-shrink: 0; }
+.pastor-card .info h3 { font-size: 1.8rem; color: var(--primary-blue); margin-bottom: 10px; }
+.pastor-card .info p { color: var(--text-light); font-size: 1.1rem; }
+@media (max-width: 768px) { .pastor-card { flex-direction: column; text-align: center; } .content-card { padding: 30px; } }
+</style>
+
+<div class="page-header">
+    <h1>关于我们</h1>
+    <p>认识恩典教会的信仰与使命</p>
+</div>
+
+<div class="section">
+    <div class="content-card">
+        <h2>我们的教会</h2>
+        <p>{{ church.welcome_message }}</p>
+        <p>我们相信教会是神的家，是信徒彼此相爱、互相建立的地方。自{{ church.founded_year }}年成立以来，我们一直致力于传扬福音、造就信徒、服务社区。</p>
+    </div>
+
+    <div class="content-card">
+        <h2>使命与异象</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <h3>🎯 我们的使命</h3>
+                <p>{{ church.mission }}</p>
+            </div>
+            <div class="info-item">
+                <h3>👁️ 我们的异象</h3>
+                <p>{{ church.vision }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>我们的牧师</h2>
+        <div class="pastor-card">
+            <div class="avatar">✝</div>
+            <div class="info">
+                <h3>{{ church.pastor.name }}</h3>
+                <p><strong>{{ church.pastor.title }}</strong></p>
+                <p style="margin-top: 15px;">{{ church.pastor.name }}自{{ church.founded_year|int + 5 }}年起担任恩典教会的主任牧师，致力于圣经教导和门徒训练。他深信神的话语能够改变生命，带领教会走向更广阔的禾场。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h2>我们的信仰</h2>
+        <p>我们相信圣经是神所默示的，是信仰和生活的最高权威。我们相信三位一体的神——圣父、圣子、圣灵。我们相信耶稣基督是神的儿子，由圣灵感孕，从童女所生，为我们的罪死在十字架上，第三天从死里复活。</p>
+        <p>我们相信每个人都需要因信称义，靠着耶稣基督的恩典得救。我们相信教会是基督的身体，每位信徒都是其中不可或缺的肢体。</p>
+    </div>
+</div>
+{% endblock %}

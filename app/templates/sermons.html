@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - 恩典教会{% endblock %}
+{% block content %}
+<style>
+.page-header { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); color: var(--white); padding: 80px 20px; text-align: center; }
+.page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+.section { padding: 80px 20px; max-width: 1400px; margin: 0 auto; }
+.series-section { margin-bottom: 60px; }
+.series-header { background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%); color: var(--white); padding: 40px; border-radius: 15px; margin-bottom: 30px; position: relative; overflow: hidden; }
+.series-header::before { content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%); }
+.series-header h2 { font-size: 2rem; margin-bottom: 10px; position: relative; z-index: 2; }
+.series-header p { font-size: 1.1rem; opacity: 0.9; position: relative; z-index: 2; }
+.sermons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+.sermon-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow); transition: all 0.3s ease; }
+.sermon-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px var(--shadow-lg); }
+.sermon-thumbnail { background: linear-gradient(135deg, var(--accent-blue) 0%, var(--light-blue) 100%); height: 150px; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--white); }
+.sermon-body { padding: 25px; }
+.sermon-body h3 { font-size: 1.4rem; color: var(--primary-blue); margin-bottom: 15px; }
+.sermon-meta { display: flex; gap: 15px; margin-bottom: 15px; font-size: 0.9rem; color: var(--text-light); }
+.sermon-meta span { display: flex; align-items: center; gap: 5px; }
+.sermon-body p { color: var(--text-light); line-height: 1.7; margin-bottom: 15px; }
+.scripture-box { background: var(--light-gray); padding: 15px; border-radius: 8px; border-left: 4px solid var(--gold); margin-bottom: 15px; }
+.scripture-box p { margin: 0; color: var(--primary-blue); font-weight: 600; }
+.sermon-buttons { display: flex; gap: 10px; }
+.sermon-buttons a { flex: 1; padding: 12px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+.btn-audio { background: var(--accent-blue); color: var(--white); }
+.btn-audio:hover { background: var(--primary-blue); }
+.btn-video { background: var(--gold); color: var(--primary-blue); }
+.btn-video:hover { background: var(--dark-gold); }
+@media (max-width: 768px) { .sermons-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-header">
+    <h1>主日讲道</h1>
+    <p>聆听神的话语，扎根在真理中</p>
+</div>
+
+<div class="section">
+    {% for series in sermons.series %}
+    <div class="series-section">
+        <div class="series-header">
+            <h2>{{ series.title }}</h2>
+
+            <style id="youtube-carousel-default-styles">
+                .carousel-container { position: relative; width: 100%; overflow: hidden; margin: 20px 0; }
+                .carousel-wrapper { width: 100%; overflow: hidden; }
+                .carousel-track { display: flex; transition: transform 0.5s ease; gap: 20px; }
+                .carousel-btn { 
+                    position: absolute; top: 50%; transform: translateY(-50%); 
+                    background: rgba(0,0,0,0.5); color: white; border: none; 
+                    width: 40px; height: 40px; cursor: pointer; border-radius: 50%; z-index: 10;
+                    display: flex; align-items: center; justify-content: center; font-size: 20px;
+                }
+                .carousel-btn-prev { left: 10px; }
+                .carousel-btn-next { right: 10px; }
+                @media (max-width: 768px) { .carousel-item { flex: 0 0 calc(50% - 10px) !important; } }
+                @media (max-width: 480px) { .carousel-item { flex: 0 0 100% !important; } }
+            </style>
+
+            <div class="carousel-container" style="margin-bottom: 40px;">
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" style="transform: translateX(0);">
+                        
+                        <!-- Item 1 -->
+                        <div class="carousel-item" style="flex: 0 0 calc(33.333% - 14px); box-sizing: border-box;">
+                            <div class="card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; height: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <div class="card-body">
+                                    <h3 class="card-title" style="margin-top: 0; font-size: 1.1rem;">圣子在行动 (2) 耶稣去！The Son on Mission2: Jesus Went!</h3>
+                                    <p>Date: December 28, 2025</p>
+                                    <p>Speaker: CCCGJ Media</p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=5zkd3HrLjkY" target="_blank" class="btn btn-secondary youtube-btn" style="display: inline-block; padding: 6px 12px; background: #6c757d; color: #fff; text-decoration: none; border-radius: 4px;">
+                                        Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="carousel-item" style="flex: 0 0 calc(33.333% - 14px); box-sizing: border-box;">
+                            <div class="card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; height: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <div class="card-body">
+                                    <h3 class="card-title" style="margin-top: 0; font-size: 1.1rem;">圣子在行动（一）   神啊，我来了！The Son on Mission 1   God, I have Come!</h3>
+                                    <p>Date: December 21, 2025</p>
+                                    <p>Speaker: CCCGJ Media</p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=x54Yd9eWYxg" target="_blank" class="btn btn-secondary youtube-btn" style="display: inline-block; padding: 6px 12px; background: #6c757d; color: #fff; text-decoration: none; border-radius: 4px;">
+                                        Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="carousel-item" style="flex: 0 0 calc(33.333% - 14px); box-sizing: border-box;">
+                            <div class="card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; height: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <div class="card-body">
+                                    <h3 class="card-title" style="margin-top: 0; font-size: 1.1rem;">智慧人寻找上帝 Wise People Seek God</h3>
+                                    <p>Date: December 14, 2025</p>
+                                    <p>Speaker: CCCGJ Media</p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=6yoG2GMip9s" target="_blank" class="btn btn-secondary youtube-btn" style="display: inline-block; padding: 6px 12px; background: #6c757d; color: #fff; text-decoration: none; border-radius: 4px;">
+                                        Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item 4 -->
+                        <div class="carousel-item" style="flex: 0 0 calc(33.333% - 14px); box-sizing: border-box;">
+                            <div class="card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; height: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <div class="card-body">
+                                    <h3 class="card-title" style="margin-top: 0; font-size: 1.1rem;">道成肉身 The Word Made Flesh</h3>
+                                    <p>Date: December 7, 2025</p>
+                                    <p>Speaker: CCCGJ Media</p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=5nM4siiLd6s" target="_blank" class="btn btn-secondary youtube-btn" style="display: inline-block; padding: 6px 12px; background: #6c757d; color: #fff; text-decoration: none; border-radius: 4px;">
+                                        Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item 5 -->
+                        <div class="carousel-item" style="flex: 0 0 calc(33.333% - 14px); box-sizing: border-box;">
+                            <div class="card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; height: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <div class="card-body">
+                                    <h3 class="card-title" style="margin-top: 0; font-size: 1.1rem;">天路历程的动力与路径</h3>
+                                    <p>Date: November 30, 2025</p>
+                                    <p>Speaker: CCCGJ Media</p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=v9sLnBNPzsI" target="_blank" class="btn btn-secondary youtube-btn" style="display: inline-block; padding: 6px 12px; background: #6c757d; color: #fff; text-decoration: none; border-radius: 4px;">
+                                        Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item 6 -->
+                        <div class="carousel-item" style="flex: 0 0 calc(33.333% - 14px); box-sizing: border-box;">
+                            <div class="card" style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; height: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                                <div class="card-body">
+                                    <h3 class="card-title" style="margin-top: 0; font-size: 1.1rem;">基督的普世教会是神的家 Christ's Universal Church is the Family of God</h3>
+                                    <p>Date: November 23, 2025</p>
+                                    <p>Speaker: CCCGJ Media</p>
+                                    <br>
+                                    <a href="https://www.youtube.com/watch?v=XKvmA0zhPBw" target="_blank" class="btn btn-secondary youtube-btn" style="display: inline-block; padding: 6px 12px; background: #6c757d; color: #fff; text-decoration: none; border-radius: 4px;">
+                                        Watch on YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel controls -->
+                <button class="carousel-btn carousel-btn-prev" id="prevBtn">&lt;</button>
+                <button class="carousel-btn carousel-btn-next" id="nextBtn">&gt;</button>
+            </div>
+            
+            <script id="youtube-carousel-default-script">
+                (function() {
+                    const track = document.querySelector('.carousel-track');
+                    if (!track) return;
+                    
+                    const prevBtn = document.getElementById('prevBtn');
+                    const nextBtn = document.getElementById('nextBtn');
+                    if (!prevBtn || !nextBtn) return;
+                    
+                    let index = 0;
+                    
+                    function updateCarousel() {
+                        const items = track.querySelectorAll('.carousel-item');
+                        if (items.length === 0) return;
+                        
+                        const itemsToShow = window.innerWidth > 768 ? 3 : (window.innerWidth > 480 ? 2 : 1);
+                        const maxIndex = Math.max(0, items.length - itemsToShow);
+                        index = Math.min(index, maxIndex);
+                        
+                        const itemWidth = items[0].offsetWidth + 20; // width + gap
+                        track.style.transform = 'translateX(-' + (index * itemWidth) + 'px)';
+                    }
+                    
+                    prevBtn.addEventListener('click', function() {
+                        index = Math.max(0, index - 1);
+                        updateCarousel();
+                    });
+                    
+                    nextBtn.addEventListener('click', function() {
+                        const items = track.querySelectorAll('.carousel-item');
+                        const itemsToShow = window.innerWidth > 768 ? 3 : (window.innerWidth > 480 ? 2 : 1);
+                        const maxIndex = Math.max(0, items.length - itemsToShow);
+                        index = Math.min(maxIndex, index + 1);
+                        updateCarousel();
+                    });
+                    
+                    window.addEventListener('resize', updateCarousel);
+                    // Initial update
+                    setTimeout(updateCarousel, 100);
+                })();
+            </script>
+            <p>{{ series.description }}</p>
+        </div>
+
+        <div class="sermons-grid">
+            {% for sermon in series.sermons %}
+            <div class="sermon-card">
+                <div class="sermon-thumbnail">🎬</div>
+                <div class="sermon-body">
+                    <h3>{{ sermon.title }}</h3>
+                    <div class="sermon-meta">
+                        <span><i class="fas fa-user"></i> {{ sermon.preacher }}</span>
+                        <span><i class="fas fa-calendar"></i> {{ sermon.date }}</span>
+                    </div>
+                    <div class="scripture-box">
+                        <p>{{ sermon.scripture }}</p>
+                    </div>
+                    <p>{{ sermon.description }}</p>
+                    <div class="sermon-buttons">
+                        <a href="{{ sermon.audio_url }}" class="btn-audio"><i class="fas fa-headphones"></i> 音频</a>
+                        <a href="{{ sermon.video_url }}" class="btn-video"><i class="fas fa-play"></i> 视频</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

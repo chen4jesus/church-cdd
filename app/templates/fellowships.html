@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - 恩典教会{% endblock %}
+{% block content %}
+<style>
+.page-header { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); color: var(--white); padding: 80px 20px; text-align: center; }
+.page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+.section { padding: 80px 20px; max-width: 1400px; margin: 0 auto; }
+.intro-text { background: var(--white); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px var(--shadow); margin-bottom: 50px; text-align: center; border-top: 4px solid var(--gold); }
+.intro-text p { font-size: 1.2rem; line-height: 1.8; color: var(--text-light); }
+.fellowships-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+.fellowship-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px var(--shadow); transition: all 0.3s ease; position: relative; }
+.fellowship-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px var(--shadow-lg); }
+.fellowship-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--gold) 0%, var(--dark-gold) 100%); }
+.fellowship-header { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); color: var(--white); padding: 30px; text-align: center; }
+.fellowship-icon { font-size: 3rem; margin-bottom: 15px; }
+.fellowship-header h3 { font-size: 1.8rem; margin-bottom: 5px; }
+.fellowship-header p { font-size: 0.9rem; opacity: 0.9; color: var(--gold); }
+.fellowship-body { padding: 30px; }
+.fellowship-body p { color: var(--text-light); line-height: 1.8; margin-bottom: 15px; }
+.info-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.info-row strong { color: var(--primary-blue); min-width: 80px; }
+.info-row span { color: var(--text-light); }
+.contact-box { background: var(--light-gray); padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid var(--gold); }
+.contact-box p { margin: 0; color: var(--text-dark); font-size: 0.95rem; }
+@media (max-width: 768px) { .fellowships-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page-header">
+    <h1>团契小组</h1>
+    <p>找到属于您的团契家庭</p>
+</div>
+
+<div class="section">
+    <div class="intro-text">
+        <p>{{ fellowships.intro }}</p>
+    </div>
+
+    <div class="fellowships-grid">
+        {% for group in fellowships.groups %}
+        <div class="fellowship-card">
+            <div class="fellowship-header">
+                <div class="fellowship-icon">{{ group.image }}</div>
+                <h3>{{ group.name }}</h3>
+                <p>{{ group.english_name }}</p>
+            </div>
+            <div class="fellowship-body">
+                <div class="info-row">
+                    <strong>年龄:</strong>
+                    <span>{{ group.age_range }}</span>
+                </div>
+                <div class="info-row">
+                    <strong>聚会:</strong>
+                    <span>{{ group.meeting_time }}</span>
+                </div>
+                <p>{{ group.description }}</p>
+                <div class="contact-box">
+                    <p><strong>联系方式:</strong> {{ group.contact }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

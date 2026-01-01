@@ -1,0 +1,87 @@
+{
+  "ministries": [
+    {
+      "name": "敬拜事工",
+      "description": "负责主日崇拜和特殊聚会的敬拜带领，包括乐队、合唱团和技术团队。",
+      "opportunities": ["乐手", "歌手", "音响技术", "投影操作"],
+      "schedule": "每周六 排练 | 主日 上午 9:00 到达",
+      "contact": "敬拜部部长 | worship@gracechurch.example.com"
+    },
+    {
+      "name": "儿童主日学",
+      "description": "为3-12岁儿童提供圣经教导，通过游戏、故事和活动帮助孩子们认识神。",
+      "opportunities": ["教师", "助教", "故事讲述", "活动策划"],
+      "schedule": "主日 上午 9:30-11:30",
+      "contact": "儿童部主任 | children@gracechurch.example.com"
+    },
+    {
+      "name": "青年事工",
+      "description": "服事中学生和大学生群体，通过聚会、营会和活动帮助年轻一代建立信仰。",
+      "opportunities": ["小组长", "活动策划", "导师", "司机"],
+      "schedule": "周末活动 | 每月青年聚会",
+      "contact": "青年部主任 | youth@gracechurch.example.com"
+    },
+    {
+      "name": "社区服事",
+      "description": "向周边社区提供帮助，包括食物分发、老人探访和社区清洁等。",
+      "opportunities": ["探访员", "物资整理", "协调员", "司机"],
+      "schedule": "每月第二、第四个周六 上午 9:00",
+      "contact": "社区服事部 | community@gracechurch.example.com"
+    },
+    {
+      "name": "祷告事工",
+      "description": "为教会、社区和世界的需要祷告，包括祷告会和紧急祷告链。",
+      "opportunities": ["代祷勇士", "祷告会带领", "祷告伙伴"],
+      "schedule": "每周三 晚上 7:30 祷告会 | 24小时祷告链",
+      "contact": "祷告部 | prayer@gracechurch.example.com"
+    },
+    {
+      "name": "媒体事工",
+      "description": "负责教会的网络 presence、社交媒体、录像和设计工作。",
+      "opportunities": ["摄影师", "视频编辑", "平面设计", "社交媒体管理"],
+      "schedule": "项目制 | 每月策划会议",
+      "contact": "媒体部 | media@gracechurch.example.com"
+    },
+    {
+      "name": "接待事工",
+      "description": "欢迎来访的客人，提供信息指引，确保每个人都能感受到温暖和接纳。",
+      "opportunities": ["接待员", "引导员", "新人跟进", "茶点准备"],
+      "schedule": "主日 上午 9:30-12:00",
+      "contact": "接待部 | hospitality@gracechurch.example.com"
+    },
+    {
+      "name": "布道事工",
+      "description": "策划和执行 Evangelism 活动，包括布道会、福音课程和门徒训练。",
+      "opportunities": ["布道员", "课程讲师", "跟进员", "活动策划"],
+      "schedule": "每月布道活动 | 每季度福音课程",
+      "contact": "布道部 | evangelism@gracechurch.example.com"
+    }
+  ],
+  "events": [
+    {
+      "name": "复活节特会",
+      "date": "2024年3月31日",
+      "description": "庆祝耶稣复活，包括特殊敬拜、儿童活动和午餐共享。"
+    },
+    {
+      "name": "夏季儿童营",
+      "date": "2024年7月15-19日",
+      "description": "为期五天的儿童夏令营，充满游戏、圣经学习和户外活动。"
+    },
+    {
+      "name": "感恩节聚餐",
+      "date": "2024年11月28日",
+      "description": "全体会众共享感恩大餐，见证神的恩典。"
+    },
+    {
+      "name": "圣诞晚会",
+      "date": "2024年12月24日",
+      "description": "庆祝耶稣降生，包括节目表演、烛光崇拜和社区开放活动。"
+    },
+    {
+      "name": "新春团契",
+      "date": "2025年2月",
+      "description": "华人新年庆祝活动，传统美食分享和祝福祷告。"
+    }
+  ]
+}

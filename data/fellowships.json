@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "name": "青年团契",
+      "english_name": "Youth Fellowship",
+      "age_range": "18-30岁",
+      "meeting_time": "每周六 下午 3:00",
+      "description": "为青年人建立的团契，通过查经、分享和活动，帮助年轻人在信仰中扎根。",
+      "image": "🎓",
+      "contact": "张弟兄 | 138-0000-1111"
+    },
+    {
+      "name": "夫妻团契",
+      "english_name": "Couples Fellowship",
+      "age_range": "已婚夫妇",
+      "meeting_time": "每月第二个周六 晚上 6:30",
+      "description": "帮助夫妻建立以基督为中心的家庭关系，通过分享和学习，共同成长。",
+      "image": "💑",
+      "contact": "李姐妹 | 138-0000-2222"
+    },
+    {
+      "name": "长者团契",
+      "english_name": "Senior Fellowship",
+      "age_range": "60岁以上",
+      "meeting_time": "每周二 上午 10:00",
+      "description": "为年长弟兄姐妹设立的团契，提供关怀、支持和社交机会。",
+      "image": "👴",
+      "contact": "王阿姨 | 138-0000-3333"
+    },
+    {
+      "name": "职场团契",
+      "english_name": "Professional Fellowship",
+      "age_range": "在职人士",
+      "meeting_time": "每周四 晚上 7:30",
+      "description": "帮助在职人士在工作和生活中活出信仰，提供支持和代祷。",
+      "image": "💼",
+      "contact": "陈弟兄 | 138-0000-4444"
+    },
+    {
+      "name": "学生团契",
+      "english_name": "Student Fellowship",
+      "age_range": "中学生",
+      "meeting_time": "每周日 下午 2:00",
+      "description": "帮助中学生在信仰上成长，通过有趣的活动和深入的教导，建立稳固的信仰根基。",
+      "image": "📚",
+      "contact": "赵姐妹 | 138-0000-5555"
+    },
+    {
+      "name": "新妇团契",
+      "english_name": "New believers Fellowship",
+      "age_range": "新信徒",
+      "meeting_time": "每周日 中午 12:00",
+      "description": "为新信徒提供基础信仰教导，帮助他们在信仰的道路上起步。",
+      "image": "🌱",
+      "contact": "刘牧师 | 138-0000-6666"
+    }
+  ],
+  "intro": "团契生活是教会的重要组成部分。在小组中，我们能够更深入地彼此认识、互相扶持、共同成长。无论您的年龄、背景或生命阶段如何，都有一个适合您的团契小组。"
+}

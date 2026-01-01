@@ -1,0 +1,130 @@
+{
+  "series": [
+    {
+      "title": "马太福音系列",
+      "description": "深入探索马太福音中耶稣的教导和神国度的奥秘",
+      "sermons": [
+        {
+          "title": "登山宝训（一）- 虚心的人",
+          "preacher": "王牧师",
+          "date": "2024-01-07",
+          "scripture": "马太福音 5:1-5",
+          "description": "探讨八福中的前三福，学习谦卑、哀恸和温柔的生命特质。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "登山宝训（二）- 饥渴慕义的人",
+          "preacher": "王牧师",
+          "date": "2024-01-14",
+          "scripture": "马太福音 5:6-8",
+          "description": "继续八福的教导，认识公义、怜恤和清心的意义。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "作光作盐",
+          "preacher": "王牧师",
+          "date": "2024-01-21",
+          "scripture": "马太福音 5:13-16",
+          "description": "基督徒在世界的身份和使命，如何在日常生活中活出福音的影响力。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "爱的真谛",
+          "preacher": "李传道",
+          "date": "2024-01-28",
+          "scripture": "马太福音 5:43-48",
+          "description": "耶稣关于爱的教导，包括爱仇敌的挑战和成圣的呼召。",
+          "audio_url": "#",
+          "video_url": "#"
+        }
+      ]
+    },
+    {
+      "title": "信仰根基系列",
+      "description": "建立稳固的信仰基础，认识基本真理",
+      "sermons": [
+        {
+          "title": "谁是神？",
+          "preacher": "王牧师",
+          "date": "2023-12-03",
+          "scripture": "诗篇 139",
+          "description": "认识神的属性：全能、全知、全在，以及祂对我们的爱。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "圣经的权威",
+          "preacher": "李传道",
+          "date": "2023-12-10",
+          "scripture": "提摩太后书 3:14-17",
+          "description": "为何相信圣经？圣经的来源、默示和在信徒生命中的重要性。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "救赎的恩典",
+          "preacher": "王牧师",
+          "date": "2023-12-17",
+          "scripture": "以弗所书 2:1-10",
+          "description": "理解救恩的教义：因信称义、恩典与信心的关系。",
+          "audio_url": "#",
+          "video_url": "#"
+        }
+      ]
+    },
+    {
+      "title": "家庭生活系列",
+      "description": "建立以基督为中心的家庭关系",
+      "sermons": [
+        {
+          "title": "婚姻的设立",
+          "preacher": "王牧师",
+          "date": "2023-11-05",
+          "scripture": "创世记 2:18-25",
+          "description": "从创世记看神对婚姻的原始设计和美好心意。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "教养孩童",
+          "preacher": "李传道",
+          "date": "2023-11-12",
+          "scripture": "箴言 22:6; 以弗所书 6:4",
+          "description": "按着主的教训和警戒养育孩子，平衡爱与管教。",
+          "audio_url": "#",
+          "video_url": "#"
+        },
+        {
+          "title": "孝敬父母",
+          "preacher": "王牧师",
+          "date": "2023-11-19",
+          "scripture": "出埃及记 20:12; 以弗所书 6:1-3",
+          "description": "在成年后如何继续孝敬和照顾年迈的父母。",
+          "audio_url": "#",
+          "video_url": "#"
+        }
+      ]
+    }
+  ],
+  "latest_sermons": [
+    {
+      "title": "新的开始",
+      "preacher": "王牧师",
+      "date": "2024-02-04",
+      "scripture": "耶利米书 29:11",
+      "description": "在新年开始之际，思想神对我们的计划和应许。",
+      "thumbnail": "🎬"
+    },
+    {
+      "title": "信心的旅程",
+      "preacher": "李传道",
+      "date": "2024-02-11",
+      "scripture": "希伯来书 11章",
+      "description": "从信心的伟人学习如何在不确定的世界中信靠神。",
+      "thumbnail": "🎬"
+    }
+  ]
+}

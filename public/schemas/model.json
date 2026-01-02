@@ -1,0 +1,462 @@
+{
+  "name": "church_data_model",
+  "id": "https://example.org/church-data-model",
+  "title": "Church Data Model",
+  "description": "LinkML schema for church management system including church info, fellowships, history, ministries, and sermons",
+  "license": "MIT",
+  "prefixes": [
+    {
+      "prefix_prefix": "church",
+      "prefix_reference": "https://example.org/church-data-model/"
+    },
+    {
+      "prefix_prefix": "linkml",
+      "prefix_reference": "https://w3id.org/linkml/"
+    },
+    {
+      "prefix_prefix": "schema",
+      "prefix_reference": "http://schema.org/"
+    },
+    {
+      "prefix_prefix": "xsd",
+      "prefix_reference": "http://www.w3.org/2001/XMLSchema#"
+    }
+  ],
+  "default_prefix": "church",
+  "default_curi_maps": [
+    "semweb_context"
+  ],
+  "imports": [
+    "linkml:types"
+  ],
+  "enums": {
+    "ServiceType": {
+      "name": "ServiceType",
+      "description": "Types of church services",
+      "permissible_values": [
+        {
+          "text": "主日崇拜",
+          "meaning": "Sunday Worship"
+        },
+        {
+          "text": "祷告会",
+          "meaning": "Prayer Meeting"
+        },
+        {
+          "text": "查经聚会",
+          "meaning": "Bible Study"
+        },
+        {
+          "text": "敬拜聚会",
+          "meaning": "Worship Service"
+        }
+      ]
+    },
+    "DayOfWeek": {
+      "name": "DayOfWeek",
+      "description": "Days of the week in Chinese",
+      "permissible_values": [
+        {
+          "text": "周日",
+          "meaning": "Sunday"
+        },
+        {
+          "text": "周一",
+          "meaning": "Monday"
+        },
+        {
+          "text": "周二",
+          "meaning": "Tuesday"
+        },
+        {
+          "text": "周三",
+          "meaning": "Wednesday"
+        },
+        {
+          "text": "周四",
+          "meaning": "Thursday"
+        },
+        {
+          "text": "周五",
+          "meaning": "Friday"
+        },
+        {
+          "text": "周六",
+          "meaning": "Saturday"
+        }
+      ]
+    }
+  },
+  "slots": {
+    "name": {
+      "name": "name",
+      "description": "The name of an entity",
+      "slot_uri": "church:name",
+      "range": "string",
+      "required": true
+    },
+    "english_name": {
+      "name": "english_name",
+      "description": "English name or translation",
+      "slot_uri": "church:english_name",
+      "range": "string"
+    },
+    "description": {
+      "name": "description",
+      "description": "A detailed description",
+      "slot_uri": "church:description",
+      "range": "string"
+    },
+    "title": {
+      "name": "title",
+      "description": "A title or heading",
+      "slot_uri": "church:title",
+      "range": "string"
+    },
+    "email": {
+      "name": "email",
+      "description": "Email address",
+      "slot_uri": "schema:email",
+      "range": "string"
+    },
+    "phone": {
+      "name": "phone",
+      "description": "Phone number",
+      "slot_uri": "schema:telephone",
+      "range": "string"
+    },
+    "address": {
+      "name": "address",
+      "description": "Physical address",
+      "slot_uri": "schema:address",
+      "range": "string"
+    },
+    "subtitle": {
+      "name": "subtitle",
+      "description": "Subtitle or alternate title",
+      "slot_uri": "church:subtitle",
+      "range": "string"
+    },
+    "mission": {
+      "name": "mission",
+      "description": "Mission statement",
+      "slot_uri": "church:mission",
+      "range": "string"
+    },
+    "vision": {
+      "name": "vision",
+      "description": "Vision statement",
+      "slot_uri": "church:vision",
+      "range": "string"
+    },
+    "founded_year": {
+      "name": "founded_year",
+      "description": "Year the church was founded",
+      "slot_uri": "church:founded_year",
+      "range": "string"
+    },
+    "welcome_message": {
+      "name": "welcome_message",
+      "description": "Welcome message for visitors",
+      "slot_uri": "church:welcome_message",
+      "range": "string"
+    },
+    "day": {
+      "name": "day",
+      "description": "Day of the week",
+      "slot_uri": "church:day",
+      "range": "DayOfWeek"
+    },
+    "time": {
+      "name": "time",
+      "description": "Time of day",
+      "slot_uri": "church:time",
+      "range": "string"
+    },
+    "type": {
+      "name": "type",
+      "description": "Type or category",
+      "slot_uri": "church:type",
+      "range": "string"
+    },
+    "age_range": {
+      "name": "age_range",
+      "description": "Target age range",
+      "slot_uri": "church:age_range",
+      "range": "string"
+    },
+    "meeting_time": {
+      "name": "meeting_time",
+      "description": "Regular meeting time",
+      "slot_uri": "church:meeting_time",
+      "range": "string"
+    },
+    "image": {
+      "name": "image",
+      "description": "Image URL or emoji icon",
+      "slot_uri": "schema:image",
+      "range": "string"
+    },
+    "contact": {
+      "name": "contact",
+      "description": "Contact information",
+      "slot_uri": "church:contact",
+      "range": "string"
+    },
+    "year": {
+      "name": "year",
+      "description": "Year of an event",
+      "slot_uri": "church:year",
+      "range": "string"
+    },
+    "icon": {
+      "name": "icon",
+      "description": "Icon or emoji representing an item",
+      "slot_uri": "church:icon",
+      "range": "string"
+    },
+    "intro": {
+      "name": "intro",
+      "description": "Introduction text",
+      "slot_uri": "church:intro",
+      "range": "string"
+    },
+    "milestone_text": {
+      "name": "milestone_text",
+      "description": "Text describing milestones",
+      "slot_uri": "church:milestone_text",
+      "range": "string"
+    },
+    "opportunities": {
+      "name": "opportunities",
+      "description": "Service opportunities available",
+      "slot_uri": "church:opportunities",
+      "range": "string",
+      "multivalued": true
+    },
+    "schedule": {
+      "name": "schedule",
+      "description": "Schedule information",
+      "slot_uri": "church:schedule",
+      "range": "string"
+    },
+    "date": {
+      "name": "date",
+      "description": "Date of an event",
+      "slot_uri": "schema:date",
+      "range": "string"
+    },
+    "preacher": {
+      "name": "preacher",
+      "description": "Person delivering the sermon",
+      "slot_uri": "church:preacher",
+      "range": "string"
+    },
+    "scripture": {
+      "name": "scripture",
+      "description": "Bible scripture reference",
+      "slot_uri": "church:scripture",
+      "range": "string"
+    },
+    "audio_url": {
+      "name": "audio_url",
+      "description": "URL to audio recording",
+      "slot_uri": "church:audio_url",
+      "range": "string"
+    },
+    "video_url": {
+      "name": "video_url",
+      "description": "URL to video recording",
+      "slot_uri": "church:video_url",
+      "range": "string"
+    },
+    "thumbnail": {
+      "name": "thumbnail",
+      "description": "Thumbnail image URL or icon",
+      "slot_uri": "church:thumbnail",
+      "range": "string"
+    }
+  },
+  "classes": {
+    "ChurchInfo": {
+      "name": "ChurchInfo",
+      "description": "Basic information about the church",
+      "class_uri": "church:ChurchInfo",
+      "slots": [
+        "name",
+        "subtitle",
+        "mission",
+        "vision",
+        "founded_year",
+        "pastor",
+        "address",
+        "phone",
+        "email",
+        "service_times",
+        "welcome_message"
+      ],
+      "slot_usage": {},
+      "rules": []
+    },
+    "Pastor": {
+      "name": "Pastor",
+      "description": "Information about a pastor",
+      "class_uri": "church:Pastor",
+      "slots": [
+        "name",
+        "title"
+      ]
+    },
+    "ServiceTime": {
+      "name": "ServiceTime",
+      "description": "A scheduled church service",
+      "class_uri": "church:ServiceTime",
+      "slots": [
+        "day",
+        "time",
+        "type"
+      ]
+    },
+    "FellowshipGroup": {
+      "name": "FellowshipGroup",
+      "description": "A fellowship group within the church",
+      "class_uri": "church:FellowshipGroup",
+      "slots": [
+        "name",
+        "english_name",
+        "age_range",
+        "meeting_time",
+        "description",
+        "image",
+        "contact"
+      ]
+    },
+    "Fellowships": {
+      "name": "Fellowships",
+      "description": "Collection of fellowship groups",
+      "class_uri": "church:Fellowships",
+      "slots": [
+        "groups",
+        "intro"
+      ]
+    },
+    "HistoryEvent": {
+      "name": "HistoryEvent",
+      "description": "An event in church history",
+      "class_uri": "church:HistoryEvent",
+      "slots": [
+        "year",
+        "title",
+        "description",
+        "icon"
+      ]
+    },
+    "History": {
+      "name": "History",
+      "description": "Church history and timeline",
+      "class_uri": "church:History",
+      "slots": [
+        "timeline",
+        "founder",
+        "milestone_text"
+      ]
+    },
+    "Founder": {
+      "name": "Founder",
+      "description": "Information about a church founder",
+      "class_uri": "church:Founder",
+      "slots": [
+        "name",
+        "description"
+      ]
+    },
+    "Ministry": {
+      "name": "Ministry",
+      "description": "A ministry or service area in the church",
+      "class_uri": "church:Ministry",
+      "slots": [
+        "name",
+        "description",
+        "opportunities",
+        "schedule",
+        "contact"
+      ]
+    },
+    "Ministries": {
+      "name": "Ministries",
+      "description": "Collection of ministries and events",
+      "class_uri": "church:Ministries",
+      "slots": [
+        "ministries",
+        "events"
+      ]
+    },
+    "MinistryEvent": {
+      "name": "MinistryEvent",
+      "description": "A special event organized by ministries",
+      "class_uri": "church:MinistryEvent",
+      "slots": [
+        "name",
+        "date",
+        "description"
+      ]
+    },
+    "Sermon": {
+      "name": "Sermon",
+      "description": "A single sermon",
+      "class_uri": "church:Sermon",
+      "slots": [
+        "title",
+        "preacher",
+        "date",
+        "scripture",
+        "description",
+        "audio_url",
+        "video_url"
+      ]
+    },
+    "SermonSeries": {
+      "name": "SermonSeries",
+      "description": "A series of related sermons",
+      "class_uri": "church:SermonSeries",
+      "slots": [
+        "title",
+        "description",
+        "sermons"
+      ]
+    },
+    "LatestSermon": {
+      "name": "LatestSermon",
+      "description": "A recent sermon entry",
+      "class_uri": "church:LatestSermon",
+      "slots": [
+        "title",
+        "preacher",
+        "date",
+        "scripture",
+        "description",
+        "thumbnail"
+      ],
+      "exact_mappings": ["church:Sermon"]
+    },
+    "Sermons": {
+      "name": "Sermons",
+      "description": "Collection of sermon series and latest sermons",
+      "class_uri": "church:Sermons",
+      "slots": [
+        "series",
+        "latest_sermons"
+      ]
+    },
+    "NamedThing": {
+      "name": "NamedThing",
+      "description": "A generic named thing",
+      "class_uri": "schema:Thing",
+      "slots": [
+        "name",
+        "description"
+      ],
+      "abstract": true
+    }
+  }
+}
